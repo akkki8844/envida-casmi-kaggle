@@ -113,7 +113,7 @@ def main():
     out = ROOT / "build" / f"kaggle_{a.slug}"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    (out / "notebook.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf8")
+    (out / "notebook.ipynb").write_text(json.dumps(nb, separators=(",", ":")), encoding="utf8")
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf8")
     print(f"built {out}: {len(nb['cells'])} cells, layers {a.layers}, datasets {len(meta['dataset_sources'])}")
 
